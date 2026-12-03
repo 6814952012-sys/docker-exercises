@@ -7,7 +7,7 @@ app = Flask(__name__)
 def index():
     # เรียก Backend API เพื่อดึงสถานะของเซิร์ฟเวอร์
     try:
-        response = requests.get('http://backend:9500/status', timeout=10)
+        response = requests.get('http://backend:9500/status', timeout=60)
         server_status = response.json()
     except Exception as e:
         server_status = {"error": "Cannot connect to backend"}
